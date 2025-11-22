@@ -1,0 +1,29 @@
+# Architecture
+
+## Services
+
+- **Zookeeper**: Required for Kafka coordination and cluster management.
+- **Kafka**: Message broker with auto-created topics (`speak`, `google`, `user`, `device`, `environment`) for inter-service communication.
+- **MySQL**: Database with comprehensive schema including users, devices, environments, routines, and states.
+- **Service Daemon**: Core orchestration service handling voice commands, Google integration, and message routing.
+- **Service User**: Manages user accounts, authentication, and online/offline status tracking.
+- **Service Device**: Manages IoT devices, performs network scanning with arp-scan, and device state monitoring.
+- **Service Environment**: Handles geolocation, weather updates, and environmental data collection.
+- **Service API**: REST API gateway providing endpoints for users and container metrics, interfacing with database and Docker.
+- **Service Frontend**: Modern React web application with real-time dashboard, user/device management, and control panel.
+
+## Architecture Overview
+
+- **Backend**: Flask-based microservices with Kafka messaging and REST API gateway
+- **Frontend**: React application with real-time updates
+- **Database**: MySQL with comprehensive schema
+- **Deployment**: Docker Compose (dev) and Kubernetes (prod)
+
+## Key Improvements
+
+- **Real-Time Data**: Dashboard shows live metrics instead of static data
+- **Security**: Parameterized SQL queries, secure API endpoints
+- **Performance**: Optimized DB calls, efficient data fetching
+- **UI/UX**: Modern dark theme, responsive design
+- **Testing**: Comprehensive test coverage for all components
+- **Deployment**: Full Kubernetes support with Minikube
