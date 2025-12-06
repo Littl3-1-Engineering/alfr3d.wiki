@@ -1,16 +1,16 @@
 # ALFR3D
 
-A containerized microservices project for home automation, featuring Kafka messaging, MySQL database, and Python services. Includes a modern Flask web frontend with real-time dashboard monitoring and comprehensive user/device management.
+A containerized microservices project for home automation, featuring Kafka messaging, MySQL database, and Python services. Includes a modern React web frontend with real-time dashboard monitoring and comprehensive user/device management.
 
 ## Screenshot
 
-![ALFR3D Dashboard](https://github.com/iamAlfr3dsCreator/alfr3d/blob/main/screenshot.png?raw=true)
+![ALFR3D Dashboard](https://github.com/iamAlfr3dsCreator/alfr3d/blob/main/Nexus.jpg?raw=true)
 
 ## Features
 
 - **Microservices Architecture**: Modular services for users, devices, environment, daemon, and frontend.
 - **Real-Time Dashboard**: Live monitoring with CPU/memory metrics, health status, and animated connection lines.
-- **Messaging**: Kafka-based communication between services with topics: `speak`, `google`, `user`, `device`, `environment`.
+- **Messaging**: Kafka-based communication between services with topics: `speak`, `google`, `user`, `device`, `environment`, `event-stream`, `situational-awareness`, `integrations`.
 - **Database**: MySQL with optimized, secure queries and comprehensive schema.
 - **Security**: Parameterized SQL queries to prevent injection; password hashing; secure API endpoints.
 - **Performance**: Optimized DB calls with batch updates, real-time metrics collection, and efficient data fetching.
@@ -22,7 +22,7 @@ A containerized microservices project for home automation, featuring Kafka messa
 ## Services
 
 - **Zookeeper**: Required for Kafka coordination and cluster management.
-- **Kafka**: Message broker with auto-created topics (`speak`, `google`, `user`, `device`, `environment`) for inter-service communication.
+- **Kafka**: Message broker with auto-created topics (`speak`, `google`, `user`, `device`, `environment`, `event-stream`, `situational-awareness`, `integrations`) for inter-service communication.
 - **MySQL**: Database with comprehensive schema including users, devices, environments, routines, and states.
 - **Service Daemon**: Core orchestration service handling voice commands, Google integration, and message routing.
 - **Service User**: Manages user accounts, authentication, and online/offline status tracking.

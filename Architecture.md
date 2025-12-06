@@ -3,7 +3,7 @@
 ## Services
 
 - **Zookeeper**: Required for Kafka coordination and cluster management.
-- **Kafka**: Message broker with auto-created topics (`speak`, `google`, `user`, `device`, `environment`) for inter-service communication.
+- **Kafka**: Message broker with auto-created topics (`speak`, `google`, `user`, `device`, `environment`, `event-stream`, `situational-awareness`, `integrations`) for inter-service communication.
 - **MySQL**: Database with comprehensive schema including users, devices, environments, routines, and states.
 - **Service Daemon**: Core orchestration service handling voice commands, Google integration, and message routing.
 - **Service User**: Manages user accounts, authentication, and online/offline status tracking.

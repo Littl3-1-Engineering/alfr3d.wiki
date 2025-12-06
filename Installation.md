@@ -20,7 +20,7 @@
 
 ## Ports
 
-- **Kafka**: 9092 (internal), 29092 (external)
+- **Kafka**: 9092
 - **MySQL**: 3306
 - **Zookeeper**: 2181
 - **Service Frontend**: 8000

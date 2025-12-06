@@ -25,10 +25,13 @@
   - `POST /api/quips`: Create a new quip
   - `PUT /api/quips/<quip_id>`: Update an existing quip
   - `DELETE /api/quips/<quip_id>`: Delete a quip
-  - `GET /api/weather`: Retrieve weather data
-  - `GET /api/environment`: Retrieve environment data and override status
-  - `PUT /api/environment`: Update environment data and override mode
-  - `POST /api/environment/reset`: Reset to automatic detection
+ - `GET /api/weather`: Retrieve weather data
+ - `GET /api/environment`: Retrieve environment data and override status
+ - `PUT /api/environment`: Update environment data and override mode
+ - `POST /api/environment/reset`: Reset to automatic detection
+ - `POST /api/integrations/calendar/sync`: Trigger calendar sync
+ - `POST /api/integrations/gmail/sync`: Trigger Gmail sync
+ - `GET /api/integrations/status`: Check integration status
 
 - **Service Frontend**:
   - `GET /`: Landing page

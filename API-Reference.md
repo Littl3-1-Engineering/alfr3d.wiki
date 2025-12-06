@@ -385,3 +385,38 @@ Reset environment to auto-detect.
   "message": "Environment reset to auto-detect"
 }
 ```
+
+### Integrations
+
+#### POST /api/integrations/calendar/sync
+
+Trigger calendar integration sync.
+
+**Response:**
+```json
+{
+  "message": "Calendar sync triggered"
+}
+```
+
+#### POST /api/integrations/gmail/sync
+
+Trigger Gmail integration sync.
+
+**Response:**
+```json
+{
+  "message": "Gmail sync triggered"
+}
+```
+
+#### GET /api/integrations/status
+
+Check integration status.
+
+**Response:**
+```json
+{
+  "google": true
+}
+```
