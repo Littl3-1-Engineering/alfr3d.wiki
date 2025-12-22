@@ -1,5 +1,17 @@
 # Deployment
 
+ALFR3D supports deployment via Docker Compose for development and Kubernetes for production.
+
+## Docker Compose Deployment
+
+For local development, use the provided `docker-compose.yml`:
+
+```bash
+docker-compose up --build
+```
+
+## Kubernetes Deployment
+
 The project includes complete Kubernetes manifests for production deployment with Minikube support.
 
 ## Prerequisites

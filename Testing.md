@@ -13,6 +13,12 @@ pytest tests/
 pytest --cov=services/ tests/
 ```
 
+## Running Single Tests
+
+```bash
+pytest tests/test_file.py::test_function_name
+```
+
 ## Test Categories
 
 - **Integration Tests**: Kafka messaging between services (`test_kafka.py`)

@@ -1,5 +1,13 @@
 # Architecture
 
+## ALFR3D Dashboard
+
+![ALFR3D Dashboard](../Nexus.png)
+
+## Database Architecture
+
+![Database Architecture](../db_arch.png)
+
 ## Services
 
 - **Zookeeper**: Required for Kafka coordination and cluster management.
