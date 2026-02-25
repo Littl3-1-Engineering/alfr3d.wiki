@@ -13,10 +13,30 @@ pytest tests/
 pytest --cov=services/ tests/
 ```
 
+## Running Integration Test Suite
+
+The integration test suite runs a separate test MySQL instance (port 3307) to avoid interfering with production data:
+
+```bash
+# Run full integration test environment
+docker-compose -f tests/docker-compose.yml up
+```
+
+## Test Database
+
+- **Host**: localhost
+- **Port**: 3307
+- **Database**: test_alfr3d_db
+- Used by pytest fixtures for clean test isolation
+
 ## Running Single Tests
 
 ```bash
 pytest tests/test_file.py::test_function_name
+
+# Run specific test category
+pytest tests/test_api/
+pytest tests/test_device/
 ```
 
 ## Test Categories
@@ -27,7 +47,7 @@ pytest tests/test_file.py::test_function_name
   - User service operations (`test_user_service.py`)
   - Device service network scanning (`test_device_service.py`)
   - Environment service data collection (`test_service_environment.py`)
-- **Frontend Tests**: Dashboard API endpoints and real-time data updates
+- **Frontend Tests**: Dashboard API endpoints and real-time data updates (`services/service_frontend`)
 
 ## Test Fixtures
 
