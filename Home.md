@@ -1,6 +1,6 @@
 # ALFR3D
 
-A containerized microservices project for home automation, featuring Kafka messaging, MySQL database, and Python services. Includes a modern React web frontend with real-time dashboard monitoring and comprehensive user/device management.
+A containerized microservices home automation platform featuring Kafka messaging, MySQL database, Redis caching, FastAPI (Python) backend services, and a modern React frontend with real-time WebSocket dashboard monitoring.
 
 ## Screenshot
 
@@ -12,26 +12,53 @@ A containerized microservices project for home automation, featuring Kafka messa
 
 ## Features
 
-- **Microservices Architecture**: Modular services for users, devices, environment, daemon, and frontend.
-- **Real-Time Dashboard**: Live monitoring with CPU/memory metrics, health status, and animated connection lines.
-- **Messaging**: Kafka-based communication between services with topics: `speak`, `user`, `device`, `environment`, `event-stream`, `situational-awareness`, `integrations`. Includes text-to-speech audio generation.
-- **Database**: MySQL with optimized, secure queries and comprehensive schema.
-- **Security**: Parameterized SQL queries to prevent injection; password hashing; secure API endpoints.
-- **Performance**: Optimized DB calls with batch updates, real-time metrics collection, and efficient data fetching.
-- **Modern UI**: Dark theme with professional styling, responsive design, and intuitive navigation.
-- **Testing**: Comprehensive unit tests, integration tests, and API endpoint testing.
-- **Containerization**: Docker Compose for local development; Kubernetes manifests for production deployment.
-- **Deployment**: Full Minikube support with ingress configuration and persistent storage.
+- **Microservices Architecture**: Modular independent services communicating via Kafka topics
+- **Real-Time Dashboard**: Live monitoring with CPU/memory metrics, health status, and animated connection lines via FastAPI native WebSocket (no HTTP polling)
+- **Kafka Messaging**: Inter-service communication with topics: `speak`, `user`, `device`, `environment`, `google`, `event-stream`, `situational-awareness`, `integrations`, `personality`
+- **Database**: MySQL with comprehensive schema including users, devices, environments, routines, personality traits, calendar events, listening history, and speaker groups
+- **Music & Spotify**: Full Spotify OAuth integration with playback control, playlist browsing, device transfer, context-aware recommendations, and whole-home speaker casting
+- **Camera Streaming**: RTSP cameras streamed to the browser via an ffmpeg MJPEG proxy or persistent RTSP→HLS pipelines with hls.js playback
+- **Routine Automation**: WHEN/IF/THEN recipe engine with time/sunrise/sunset/event triggers, conditions, and actions
+- **Situational Awareness**: Registry-based engine producing priority-ordered cards (time, events, travel, gathering music, focus, email, rain advisory, weather, mood)
+- **IoT Integrations**: Home Assistant and SmartThings device control with MAC-based linking
+- **Google Integrations**: Calendar sync, Gmail notifications, Google Maps travel planning
+- **Text-to-Speech**: Coqui TTS XTTS v2 with voice cloning, gTTS fallback, optional LLM (Claude) personality enhancement
+- **Theme System**: Centralized theme tokens with three built-in themes and a live picker
+- **Security**: Parameterized SQL queries, password hashing, secure API endpoints
+- **Testing**: Comprehensive pytest integration tests and Vitest frontend tests
+- **Deployment**: Docker Compose for development, Kubernetes manifests for production
 
-## Services
+## Infrastructure Services
 
-- **Zookeeper**: Required for Kafka coordination and cluster management.
-- **Kafka**: Message broker with auto-created topics (`speak`, `user`, `device`, `environment`, `event-stream`, `situational-awareness`, `integrations`) for inter-service communication.
-- **MySQL**: Database with comprehensive schema including users, devices, environments, routines, and states.
-- **Service Daemon**: Core orchestration service handling voice commands, Google integrations, situational awareness with event-based travel planning and gathering detection, and message routing.
-- **Service User**: Manages user accounts, authentication, and online/offline status tracking.
-- **Service Device**: Manages IoT devices, performs network scanning with arp-scan, and device state monitoring. Runs as a standalone container on the host machine for direct network access.
-- **Service Environment**: Handles geolocation, weather updates, and environmental data collection.
-- **Service API**: REST API gateway providing endpoints for users and container metrics, interfacing with database and Docker.
-- **Service Frontend**: Modern React web application with real-time dashboard, user/device management, and control panel.
-- **Service Speak**: Text-to-speech service generating audio from Kafka messages with real-time notifications.
+- **Zookeeper**: Kafka coordination and cluster management (port 2181)
+- **Kafka**: Message broker (port 9092 internal, 29092 external)
+- **MySQL**: Central database (port 3306)
+- **Redis**: Cache layer for frequently-accessed data (port 6379)
+- **Nginx**: Reverse proxy for frontend and API (port 80)
+
+## Application Services
+
+| Service | Purpose | Network Mode |
+|---------|---------|--------------|
+| **Service API** | FastAPI REST gateway + WebSocket, IoT control, container monitoring | Default |
+| **Service User** | User accounts, authentication, online/offline tracking | Default |
+| **Service Device** | Network scanning, IoT device management | Host |
+| **Service Environment** | Geolocation, weather/forecast data collection | Default |
+| **Service Speak** | Text-to-speech generation, audio management | Default |
+| **Service Daemon** | Orchestration, Google integrations, scheduled tasks, situational awareness | Host |
+| **Service Frontend** | React web application (port 8000) | Default |
+
+## Ports
+
+- **Kafka**: 9092 (internal), 29092 (external)
+- **MySQL**: 3306
+- **Test MySQL**: 3307
+- **Zookeeper**: 2181
+- **Redis**: 6379
+- **Service Frontend**: 8000 (via Nginx on 80)
+- **Service API**: 5001 (REST + WebSocket)
+- **Nginx**: 80
+
+## Getting Started
+
+See [Installation](Installation) for setup instructions and [Development](Development) for development workflow.

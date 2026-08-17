@@ -10,17 +10,42 @@ For local development, use the provided `docker-compose.yml`:
 docker-compose up --build
 ```
 
+### Docker Services
+
+| Service | Image | Ports | Network |
+|---------|-------|-------|---------|
+| zookeeper | confluentinc/cp-zookeeper:7.4.0 | 2181 | Default |
+| kafka | confluentinc/cp-kafka:7.4.0 | 9092, 29092 | Default |
+| mysql | mysql:8.0 | 3306 | Default |
+| redis | redis:7-alpine | 6379 | Default |
+| migrate | ./setup/migrations | - | Default |
+| service-api | ./services/service_api | 5001 | Default |
+| service-user | ./services/service_user | - | Default |
+| service-device | ./services/service_device | - | Host |
+| service-environment | ./services/service_environment | - | Default |
+| service-speak | ./services/service_speak | - | Default |
+| service-daemon | ./services/service_daemon | - | Host |
+| service-frontend | ./services/service_frontend | 8000 | Default |
+| nginx | nginx:alpine | 80, 443 | Default |
+| test-mysql | mysql:8.0 | 3307 | Default |
+
+### Named Volumes
+
+- `mysql_data` - MySQL persistent storage
+- `redis_data` - Redis persistent storage
+- `audio_data` - Shared audio files between API and Speak services
+
 ## Kubernetes Deployment
 
 The project includes complete Kubernetes manifests for production deployment with Minikube support.
 
-## Prerequisites
+### Prerequisites
 
 - Minikube installed and running
 - kubectl configured
 - Docker for building images
 
-## Deploy to Minikube
+### Deploy to Minikube
 
 1. **Start Minikube**:
    ```bash
@@ -31,13 +56,15 @@ The project includes complete Kubernetes manifests for production deployment wit
 2. **Build and Load Images**:
    ```bash
    # Build all service images
+   ./setup/build_images.sh
    eval $(minikube docker-env)
-   docker build -t alfr3d/service-frontend:latest services/service_frontend
-   docker build -t alfr3d/service-api:latest services/service_api
-   docker build -t alfr3d/service-daemon:latest services/service_daemon
-   docker build -t alfr3d/service-device:latest services/service_device
-   docker build -t alfr3d/service-environment:latest services/service_environment
-   docker build -t alfr3d/service-user:latest services/service_user
+   docker tag alfr3d/service-frontend:v0.1.5 alfr3d/service-frontend:latest
+   docker tag alfr3d/service-api:v0.1.5 alfr3d/service-api:latest
+   docker tag alfr3d/service-daemon:v0.1.5 alfr3d/service-daemon:latest
+   docker tag alfr3d/service-device:v0.1.5 alfr3d/service-device:latest
+   docker tag alfr3d/service-environment:v0.1.5 alfr3d/service-environment:latest
+   docker tag alfr3d/service-speak:v0.1.5 alfr3d/service-speak:latest
+   docker tag alfr3d/service-user:v0.1.5 alfr3d/service-user:latest
    ```
 
 3. **Deploy to Kubernetes**:
@@ -62,14 +89,38 @@ The project includes complete Kubernetes manifests for production deployment wit
    # Then visit: http://alfr3d.local
    ```
 
-## Kubernetes Architecture
+### Kubernetes Architecture
 
 - **StatefulSets**: Zookeeper, Kafka, MySQL with persistent storage
 - **Deployments**: All ALFR3D microservices with rolling updates
 - **Services**: ClusterIP for internal communication, LoadBalancer for frontend
 - **ConfigMap**: Centralized environment configuration
-- **Ingress**: External access with host-based routing
+- **Ingress**: External access with host-based routing (also proxies WebSocket upgrades)
 - **Persistent Volumes**: MySQL data persistence
+
+### Network Modes in Kubernetes
+
+- Services requiring host network access (Device, Daemon) use `hostNetwork: true`
+- Most services use ClusterIP for internal communication
+- Frontend uses LoadBalancer or NodePort for external access
+
+## Production Considerations
+
+### Security
+- Use secrets for API keys and passwords
+- Enable TLS for external connections
+- Implement proper network policies
+- Regular security updates
+
+### Monitoring
+- Set up health checks for all services
+- Configure logging aggregation
+- Implement alerting for service failures
+
+### Scaling
+- Kafka partition configuration for throughput
+- Database connection pooling
+- Horizontal pod autoscaling (HPA)
 
 ## Troubleshooting
 
